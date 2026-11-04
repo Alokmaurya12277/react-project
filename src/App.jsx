@@ -2,7 +2,7 @@ import { Route, Routes } from "react-router";
 import Footer from "./components/Footer";
 import Navbar from "./components/Navbar";
 import NotFound from "./pages/NotFound";
-import { House } from "lucide-react";
+import HomePage from "./pages/HomePage"
 
 
 
@@ -12,13 +12,16 @@ function App() {
   console.log();
 
   return (
-    <div>
-     
+    <div className="min-h-screen flex flex-col bg-[#FAF9FS] text-stone-900 selection:bg-red-300 selection:text-red-600">
+
       <Navbar />
-      <Routes>
-        <Route path="/" element={<h1>Home</h1>} />
-        <Route path="*" element={<NotFound/>} />
-      </Routes>
+      <div className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+
       <Footer />
     </div>
   )
