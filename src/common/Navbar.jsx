@@ -1,7 +1,14 @@
-import { Bookmark, Calendar, Compass, Menu, PlusCircle, Search, Sparkles, User, X } from 'lucide-react'
+import { Bookmark, 
+  Calendar,
+   Compass, 
+   Menu, 
+   PlusCircle,
+    Search, 
+    Sparkles,
+     User, X } from 'lucide-react'
 import React, { useState } from 'react'
 import { Link } from 'react-router'
-import { Button } from './ui/button'
+import { Button } from '../components/ui/button'
 
 
 function Navbar() {
@@ -11,12 +18,13 @@ function Navbar() {
 
 
   return (
-    <div className='sticky top-0 z-4 w-full bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#EBE8DF]'>
+    <div className='sticky top-0 z-40 w-full bg-[#FAF9F5]/90 backdrop-blur-md border-b border-[#EBE8DF]'>
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-18'>
 
         <div className='flex gap-4'>
           <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-[#E65100] to-[#FF8A65] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform duration-200">
+            <div className="w-10 h-10 rounded-2xl bg-linear-to-tr from-[#E65100]
+             to-[#FF8A65] flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform duration-200">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="flex flex-col">
@@ -70,7 +78,8 @@ function Navbar() {
             <input type="text"
               placeholder='Search categories, events, venues...'
               className="w-full pl-9 pr-8 py-2 text-xs rounded-xl bg-white border border-[#DDD9CE]
-                focus:border-[#E65100] focus:ring-2 focus:ring-[#E65100]/20 text-[#222] placeholder-stone-400 outline-none transition-all shadow-xs"
+                focus:border-[#E65100] focus:ring-2 focus:ring-[#E65100]/20 text-[#222] placeholder-stone-400 
+                outline-none transition-all shadow-xs"
             />
           </form>
         </div>
