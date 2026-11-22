@@ -5,9 +5,12 @@ export default function EventReviewSection({
   reviews,
   averageRating,
   numReviews,
-}) {
+})  {
+
+  
   const isAuthenticated = false;
   return (
+    
     <section className="bg-white rounded-3xl border border-[#EBE8DF] p-6 sm:p-8 shadow-subtle space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#F2EFE8]">
         <div>
@@ -89,60 +92,59 @@ export default function EventReviewSection({
       {/* Reviews List */}
       <div className="space-y-4">
         {
-        reviews?.length === 0 ? 
-        (
-          <div className="text-center py-8 text-stone-500 space-y-2">
-            <MessageSquare className="w-8 h-8 text-stone-300 mx-auto" />
-            <p className="text-sm font-medium">No reviews written yet</p>
-            <p className="text-xs text-stone-400">
-              Be the first to share your thoughts!
-            </p>
-          </div>
-        ) : (
-          reviews?.map((rev) => (
-            <div
-              key={rev.id || rev._id}
-              className="p-4 rounded-2xl bg-white border border-[#F0ECE2] space-y-2.5"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <img
-                    src={rev.user?.avatar}
-                    alt={rev.user?.name}
-                    className="w-7 h-7 rounded-full object-cover border border-[#DDD9CE]"
-                  />
-                  <div>
-                    <p className="text-xs font-bold text-stone-900 leading-none">
-                      {rev.user?.name}
-                    </p>
-                    <p className="text-[10px] text-stone-400 mt-0.5">
-                      {formatDistanceToNow(parseISO(rev.createdAt), {
-                        addSuffix: true,
-                      })}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-0.5 text-xs">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${
-                        rev.rating > i
-                          ? "text-amber-500 fill-amber-400"
-                          : "text-stone-200 "
-                      }`}
-                    />
-                  ))}
-                </div>
+          reviews?.length === 0 ?
+            (
+              <div className="text-center py-8 text-stone-500 space-y-2">
+                <MessageSquare className="w-8 h-8 text-stone-300 mx-auto" />
+                <p className="text-sm font-medium">No reviews written yet</p>
+                <p className="text-xs text-stone-400">
+                  Be the first to share your thoughts!
+                </p>
               </div>
+            ) : (
+              reviews?.map((rev) => (
+                <div
+                  key={rev.id || rev._id}
+                  className="p-4 rounded-2xl bg-white border border-[#F0ECE2] space-y-2.5"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <img
+                        src={rev.user?.avatar}
+                        alt={rev.user?.name}
+                        className="w-7 h-7 rounded-full object-cover border border-[#DDD9CE]"
+                      />
+                      <div>
+                        <p className="text-xs font-bold text-stone-900 leading-none">
+                          {rev.user?.name}
+                        </p>
+                        <p className="text-[10px] text-stone-400 mt-0.5">
+                          {formatDistanceToNow(parseISO(rev.createdAt), {
+                            addSuffix: true,
+                          })}
+                        </p>
+                      </div>
+                    </div>
 
-              <p className="text-xs text-stone-700 leading-relaxed pl-9">
-                {rev.comment}
-              </p>
-            </div>
-          ))
-        )}
+                    <div className="flex items-center gap-0.5 text-xs">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-4 h-4 ${rev.rating > i
+                              ? "text-amber-500 fill-amber-400"
+                              : "text-stone-200 "
+                            }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+
+                  <p className="text-xs text-stone-700 leading-relaxed pl-9">
+                    {rev.comment}
+                  </p>
+                </div>
+              ))
+            )}
       </div>
     </section>
   );

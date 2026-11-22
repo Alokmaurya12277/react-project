@@ -1,4 +1,6 @@
+import { handleFevorite } from "@/components/events/EventCards";
 import EventReviewSection from "@/components/events/EventReviewSection";
+import api from "@/lib/axios";
 import {
   formatEventDate,
   formatEventTimeRange,
@@ -19,6 +21,7 @@ import {
   Users,
 } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
 import { data, Link, useParams } from "react-router";
 import { toast } from "sonner";
 
@@ -35,20 +38,23 @@ export default function EventDetailsPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [event, setEvent] = useState([]);
   const [reviews, setReview] = useState([])
+  const dispatch = useDispatch()
+  const isFevorite = useSelector((state) => 
+      state.favorites.items.some(
+       (e) => (e.id || e._id) === (event.id || event._id))
+
+     );
 
   useEffect(() => {
     async function fetchEvent() {
       setIsLoading(true);
       try {
-        let data = await api.get(
-          `/api/events/${slug}`,
-        );
+        let {data} = await api.get( `/api/events/${slug}` );
         setEvent(data);
-
-        let reviews = await api.get(
-          `/api/events/:${data.id || data._id}/reviews`)
+     
+        let {data : reviews }= await api.get(`/api/events/${data.id || data._id}/reviews`)
         setReview(reviews)
-
+      
       } catch (error) { }
 
       setIsLoading(false);
@@ -103,10 +109,14 @@ export default function EventDetailsPage() {
 
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer bg-white border-[#DDD9CE] hover:bg-stone-50 text-stone-700"
-          >
+            onClick={(e) => handleFevorite(e,event,dispatch)}
+           className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-medium transition-all cursor-pointer ${
+              isFevorite
+                ? "bg-orange-50 border-orange-200 text-[#E65100]"
+                : "bg-white border-[#DDD9CE] hover:bg-stone-50 text-stone-700"
+            }`} >
             <span>
-              <Bookmark className="w-4 h-4" />
+              <Bookmark className={`w-3.5 h-3.5 ${isFevorite ? "fill-[#E65100]" : ""}`} />
             </span>
             <span>Save</span>
           </button>
@@ -118,6 +128,8 @@ export default function EventDetailsPage() {
           alt={event.title}
           className="w-full h-full object-cover"
         />
+        
+        
         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
 
         <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
@@ -146,8 +158,7 @@ export default function EventDetailsPage() {
           <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
             {event?.title}
           </h1>
-          console.log(event);
-
+          
           <div className="flex items-center gap-4 text-xs sm:text-sm text-stone-200 pt-1 flex-wrap font-medium">
             <span className="flex items-center gap-1 text-orange-300 font-semibold">
               <span>
@@ -266,7 +277,14 @@ export default function EventDetailsPage() {
           </section>
 
           {/* Reviews section */}
-          <EventReviewSection reviews={reviews} />
+          
+          <EventReviewSection
+           reviews={reviews} 
+          averageRating={event.averageRating}
+          numReviews={event.numReviews} 
+          />
+        
+          
         </div>
 
         {/* Right Column: Sticky Booking Ticket Card */}
@@ -302,7 +320,7 @@ export default function EventDetailsPage() {
                 </span>
               </div>
 
-              <div className="w-full h-2 bg-stone-100 rounded-full overflow-hidden">
+              <div className="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
                 <div
                   className={`h-full bg-[#E65100] rounded-full transition-all `}
                   style={{

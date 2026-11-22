@@ -8,15 +8,14 @@ const api = axios.create({
 
 api.interceptors.request.use(
     (req)=>{
-        req.headers.token = "pw earner"
+        req.headers.token = "pw-earner"
         return req
     },
     (error) => {})
 
-
-api.interceptors.request.use(
-    (responce)=>{
-        return responce.data.data
+api.interceptors.response.use(
+    (response)=>{
+        return response.data
     },
     (error) => {})
 
