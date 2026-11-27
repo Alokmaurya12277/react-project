@@ -1,12 +1,11 @@
 import Skeleton from "@/common/Skeleton";
 import EventCards from "@/components/events/EventCards";
-import EventFilteBar from "@/components/events/EventFilteBar";
+import { EventFilteBar } from "@/components/events/EventFilteBar";
+import { useEventFilters } from "@/hooks/useEventFilters";
 import api from "@/lib/axios";
-import { setFormat } from "@/store/slices/filterSlice";
 import { useEffect, useRef, useState } from "react";
 import { useInView } from "react-intersection-observer"
-import { useDispatch, useSelector } from "react-redux";
-import { useSearchParams } from "react-router";
+
 
 export default function ExplorePage() {
   const [events, setEvent] = useState([])
@@ -17,30 +16,28 @@ export default function ExplorePage() {
     total: 0,
     hasMore: false
   })
-const filters = useSelector((state) => state.filters)
-const[searchParams,setSeachParams] = useSearchParams()
-const dispatch = useDispatch()
-const activeRequestId = useRef(0)
+
+  
+  const activeRequestId = useRef(0)
+  const {filters,apiQueryString} = useEventFilters()
 
   async function fetchEvents(page = 1, append = false) {
-    const thisRequestId = ++ activeRequestId.current
+    const thisRequestId = ++activeRequestId.current
     if (page === 1) {
       setIsLoading(true)
     } else {
       setIsMoreLoading(true)
     }
-
-
-const params = new URLSearchParams()
-params.set("page" , page)
-if(filters.format){
-  params.set("format",filters.format)
-}
+   let str = [`${apiQueryString()}`, `page=${page}`].filter(Boolean).join("&")
+    console.log(str);
+    
     try {
-      const { data: events, pagination } = await api.get(`/api/events?${params.toString()}`)
-if(thisRequestId !== activeRequestId.current){
-  return;
-}
+      const { data: events, pagination } = await api.get(
+        `/api/events?${str}`
+      );
+      if (thisRequestId !== activeRequestId.current) {
+        return;
+      }
 
       if (append) {
         setEvent((prev) => [...prev, ...events])
@@ -54,18 +51,9 @@ if(thisRequestId !== activeRequestId.current){
     setIsMoreLoading(false)
   }
 
-useEffect(() =>{
- const urlFormat = searchParams.get("format")
- if(urlFormat){
-  dispatch(setFormat(urlFormat))
- }else{
-  dispatch(setFormat(""))
- }
-},[searchParams,dispatch])
-
   useEffect(() => {
     fetchEvents(1, false)
-  }, [filters.format])
+  }, [filters])
 
   const { ref: observerRef, inView } = useInView({
     threshold: 0.5
@@ -94,7 +82,7 @@ useEffect(() =>{
       </div>
 
       {/* Filter and Search Bar */}
-     <EventFilteBar/>
+      <EventFilteBar />
 
       {/* Results Header with Active Filter Tags */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-stone-500 pt-2 border-b border-[#EBE8DF] pb-3">
