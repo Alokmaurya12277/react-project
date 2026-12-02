@@ -17,6 +17,7 @@ export default function ExplorePage() {
     hasMore: false
   })
 
+
   
   const activeRequestId = useRef(0)
   const {filters,apiQueryString} = useEventFilters()
@@ -28,8 +29,9 @@ export default function ExplorePage() {
     } else {
       setIsMoreLoading(true)
     }
+
+
    let str = [`${apiQueryString()}`, `page=${page}`].filter(Boolean).join("&")
-    console.log(str);
     
     try {
       const { data: events, pagination } = await api.get(
